@@ -2,12 +2,14 @@
 .packages
 .pub-cache/
 .pub/
+.flutter-plugins-dependencies
 build/
 android/.gradle/
 android/app/debug/
 android/app/profile/
 android/app/release/
 android/local.properties
+android/**/GeneratedPluginRegistrant.java
 *.iml
 .idea/
 .DS_Store
