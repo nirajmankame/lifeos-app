@@ -38,7 +38,7 @@ abstract final class QuickLogSheets {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Add Water', style: AppTypography.headlineMd),
+                const Text('Add Water', style: AppTypography.headlineMd),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   'Quickly log your hydration intake.',
@@ -182,7 +182,7 @@ abstract final class QuickLogSheets {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Record Sleep', style: AppTypography.headlineMd),
+                  const Text('Record Sleep', style: AppTypography.headlineMd),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     'Calculated duration: ${HealthCalculator.formatDuration(durationMin)}',
@@ -304,7 +304,7 @@ abstract final class QuickLogSheets {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Add Activity', style: AppTypography.headlineMd),
+                  const Text('Add Activity', style: AppTypography.headlineMd),
                   const SizedBox(height: AppSpacing.md),
                   Wrap(
                     spacing: AppSpacing.sm,
@@ -419,7 +419,7 @@ abstract final class QuickLogSheets {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Log Food', style: AppTypography.headlineMd),
+                        const Text('Log Food', style: AppTypography.headlineMd),
                         Text(
                           servings == 1
                               ? '1 serving'
@@ -461,7 +461,7 @@ abstract final class QuickLogSheets {
                     const SizedBox(height: AppSpacing.sm),
                     Row(
                       children: [
-                        Text('Servings:', style: AppTypography.labelMd),
+                        const Text('Servings:', style: AppTypography.labelMd),
                         const SizedBox(width: AppSpacing.sm),
                         IconButton(
                           onPressed: () => setModalState(

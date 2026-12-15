@@ -53,7 +53,7 @@ class SleepTrackerScreen extends ConsumerWidget {
                           icon: const Icon(Icons.arrow_back,
                               color: AppColors.textPrimary),
                         ),
-                        Expanded(
+                        const Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -102,20 +102,26 @@ class SleepTrackerScreen extends ConsumerWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Total Sleep Duration',
-                                style: AppTypography.labelMd),
-                            Text(
-                              latest != null
-                                  ? HealthCalculator.formatDuration(
-                                      latest.durationMin)
-                                  : '0h 00m',
-                              style: AppTypography.displayLgMobile.tabular,
-                            ),
-                          ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Total Sleep Duration',
+                                style: AppTypography.labelMd,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                latest != null
+                                    ? HealthCalculator.formatDuration(
+                                        latest.durationMin)
+                                    : '0h 00m',
+                                style: AppTypography.displayLgMobile.tabular,
+                              ),
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: AppSpacing.sm),
                         LifeosStatusPill(
                           label:
                               'Goal: ${HealthCalculator.formatDuration(goalMin)}',
@@ -167,8 +173,14 @@ class SleepTrackerScreen extends ConsumerWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Weekly Sleep Chart',
-                            style: AppTypography.titleMd),
+                        const Expanded(
+                          child: Text(
+                            'Weekly Sleep Chart',
+                            style: AppTypography.titleMd,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
                         Text(
                           avgMin > 0
                               ? 'Avg ${HealthCalculator.formatDuration(avgMin)}'
@@ -209,7 +221,7 @@ class SleepTrackerScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Avg Duration', style: AppTypography.labelMd),
+                          const Text('Avg Duration', style: AppTypography.labelMd),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
                             avgMin > 0
@@ -233,7 +245,7 @@ class SleepTrackerScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Consistency', style: AppTypography.labelMd),
+                          const Text('Consistency', style: AppTypography.labelMd),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
                             '${consistency.consistencyPct}%',
@@ -258,7 +270,7 @@ class SleepTrackerScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Sleep History', style: AppTypography.titleMd),
+                    const Text('Sleep History', style: AppTypography.titleMd),
                     const SizedBox(height: AppSpacing.md),
                     const Divider(height: 1, color: AppColors.outlineSubtle),
                     const SizedBox(height: AppSpacing.md),

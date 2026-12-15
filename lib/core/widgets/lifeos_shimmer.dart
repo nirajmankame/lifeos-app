@@ -30,7 +30,17 @@ class _LifeosShimmerBoxState extends State<LifeosShimmerBox>
     _controller = AnimationController(
       vsync: this,
       duration: AppMotion.shimmerLoop,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reducedMotion(context)) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
   }
 
   @override

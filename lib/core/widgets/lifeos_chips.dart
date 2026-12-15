@@ -110,11 +110,14 @@ class LifeosStatusPill extends StatelessWidget {
             Icon(icon, size: 15, color: foregroundColor),
             const SizedBox(width: AppSpacing.xs),
           ],
-          Text(
-            label,
-            style: AppTypography.labelMd.tabular.copyWith(
-              color: foregroundColor,
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              label,
+              style: AppTypography.labelMd.tabular.copyWith(
+                color: foregroundColor,
+                fontWeight: FontWeight.w600,
+              ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],

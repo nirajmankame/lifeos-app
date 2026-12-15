@@ -158,7 +158,7 @@ class _NutritionTrackerScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(dateLabel, style: AppTypography.labelMd),
-                      Text(
+                      const Text(
                         'Your Nutrition',
                         style: AppTypography.headlineLg,
                         overflow: TextOverflow.ellipsis,
@@ -374,13 +374,16 @@ class _NutritionTrackerScreenState
                           ],
                         ),
                       ),
-                      TextButton(
-                        onPressed: () =>
-                            setState(() => _showCustomForm = !_showCustomForm),
-                        child: Text(
-                          '+ Custom Food',
-                          style: AppTypography.labelMd
-                              .copyWith(color: AppColors.primary),
+                      Flexible(
+                        child: TextButton(
+                          onPressed: () =>
+                              setState(() => _showCustomForm = !_showCustomForm),
+                          child: Text(
+                            '+ Custom Food',
+                            style: AppTypography.labelMd
+                                .copyWith(color: AppColors.primary),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
                     ],
@@ -486,8 +489,13 @@ class _NutritionTrackerScreenState
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Daily Nutrition Summary',
-                          style: AppTypography.titleMd),
+                      const Expanded(
+                        child: Text(
+                          'Daily Nutrition Summary',
+                          style: AppTypography.titleMd,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                       TextButton(
                         onPressed: () =>
                             setState(() => _previewEmpty = !_previewEmpty),
@@ -533,7 +541,7 @@ class _NutritionTrackerScreenState
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Daily Calories',
+                              const Text('Daily Calories',
                                   style: AppTypography.labelMd),
                               Text.rich(
                                 TextSpan(
@@ -745,19 +753,28 @@ class _MealSectionCard extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Icon(icon, size: 20, color: iconColor),
-                const SizedBox(width: AppSpacing.sm),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: AppTypography.titleMd),
-                    Text('No meal logged yet', style: AppTypography.labelMd),
-                  ],
-                ),
-              ],
+            Expanded(
+              child: Row(
+                children: [
+                  Icon(icon, size: 20, color: iconColor),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: AppTypography.titleMd),
+                        const Text(
+                          'No meal logged yet',
+                          style: AppTypography.labelMd,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
+            const SizedBox(width: AppSpacing.sm),
             InkWell(
               borderRadius: AppRadii.fullAll,
               onTap: onLogTap,

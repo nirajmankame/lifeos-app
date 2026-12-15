@@ -141,11 +141,20 @@ abstract final class CoachEngine {
       for (final d in disliked) {
         if (f.name.toLowerCase().contains(d)) return false;
       }
-      final tags = f.dietTags.toLowerCase();
+      final tags = f.dietTags
+          .toLowerCase()
+          .split(',')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toSet();
       if (diet == 'vegan') return tags.contains('vegan');
-      if (diet == 'vegetarian') return tags.contains('veg');
+      if (diet == 'vegetarian') {
+        return tags.contains('veg') || tags.contains('vegan');
+      }
       if (diet == 'eggetarian') {
-        return tags.contains('veg') || tags.contains('eggetarian');
+        return tags.contains('veg') ||
+            tags.contains('vegan') ||
+            tags.contains('eggetarian');
       }
       return true;
     }).toList();

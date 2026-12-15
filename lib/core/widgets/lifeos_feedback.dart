@@ -33,7 +33,14 @@ class _LifeosOfflineSyncBarState extends State<LifeosOfflineSyncBar>
       vsync: this,
       duration: AppMotion.syncSpinLoop,
     );
-    if (!widget.compact) {
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.compact || AppMotion.reducedMotion(context)) {
+      _spinController.stop();
+    } else if (!_spinController.isAnimating) {
       _spinController.repeat();
     }
   }
@@ -61,24 +68,31 @@ class _LifeosOfflineSyncBarState extends State<LifeosOfflineSyncBar>
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                Icon(
-                  widget.isOnline ? Icons.cloud_done_outlined : Icons.cloud_off,
-                  size: 16,
-                  color: widget.isOnline
-                      ? AppColors.primary
-                      : AppColors.accentOrange,
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                Text(
-                  widget.isOnline
-                      ? 'Online · Local Data Saved'
-                      : 'Offline · Local Data Saved',
-                  style: AppTypography.labelMd
-                      .copyWith(color: AppColors.textPrimary),
-                ),
-              ],
+            Expanded(
+              child: Row(
+                children: [
+                  Icon(
+                    widget.isOnline
+                        ? Icons.cloud_done_outlined
+                        : Icons.cloud_off,
+                    size: 16,
+                    color: widget.isOnline
+                        ? AppColors.primary
+                        : AppColors.accentOrange,
+                  ),
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      widget.isOnline
+                          ? 'Online · Local Data Saved'
+                          : 'Offline · Local Data Saved',
+                      style: AppTypography.labelMd
+                          .copyWith(color: AppColors.textPrimary),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(width: AppSpacing.sm),
             Flexible(
@@ -106,25 +120,31 @@ class _LifeosOfflineSyncBarState extends State<LifeosOfflineSyncBar>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  reduced
-                      ? const Icon(Icons.sync,
-                          size: 20, color: AppColors.primary)
-                      : RotationTransition(
-                          turns: _spinController,
-                          child: const Icon(Icons.sync,
-                              size: 20, color: AppColors.primary),
-                        ),
-                  const SizedBox(width: AppSpacing.sm),
-                  Text(
-                    widget.isOnline
-                        ? 'Local Storage Active'
-                        : 'Offline Mode Active',
-                    style: AppTypography.titleMd,
-                  ),
-                ],
+              Expanded(
+                child: Row(
+                  children: [
+                    reduced
+                        ? const Icon(Icons.sync,
+                            size: 20, color: AppColors.primary)
+                        : RotationTransition(
+                            turns: _spinController,
+                            child: const Icon(Icons.sync,
+                                size: 20, color: AppColors.primary),
+                          ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        widget.isOnline
+                            ? 'Local Storage Active'
+                            : 'Offline Mode Active',
+                        style: AppTypography.titleMd,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+              const SizedBox(width: AppSpacing.sm),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.sm,
@@ -148,10 +168,14 @@ class _LifeosOfflineSyncBarState extends State<LifeosOfflineSyncBar>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Last Synced: ${widget.lastSyncedLabel}',
-                style: AppTypography.labelMd.tabular,
+              Expanded(
+                child: Text(
+                  'Last Synced: ${widget.lastSyncedLabel}',
+                  style: AppTypography.labelMd.tabular,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
+              const SizedBox(width: AppSpacing.sm),
               Text(
                 '${widget.pendingCount} Pending Sync',
                 style: AppTypography.labelMd.tabular

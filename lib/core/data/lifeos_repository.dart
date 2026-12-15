@@ -210,6 +210,8 @@ class LifeosRepository {
 
   // -------------------- DAILY PLAN & PRIORITIES --------------------
 
+  Future<void>? _seedingPlanFuture;
+
   Future<List<DailyPlanItem>> getDailyPlanItems(String dateIso) async {
     final db = await _db;
     final rows = await db.query(
@@ -219,7 +221,12 @@ class LifeosRepository {
       orderBy: 'sort_order ASC, id ASC',
     );
     if (rows.isEmpty) {
-      await generateDailyPlanForDate(dateIso);
+      _seedingPlanFuture ??= generateDailyPlanForDate(dateIso);
+      try {
+        await _seedingPlanFuture;
+      } finally {
+        _seedingPlanFuture = null;
+      }
       final seeded = await db.query(
         DbTables.dailyPlanItems,
         where: 'date_iso = ?',

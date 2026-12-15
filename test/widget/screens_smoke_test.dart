@@ -17,16 +17,18 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
   sqfliteFfiInit();
-  databaseFactory = databaseFactoryFfi;
+  databaseFactory = databaseFactoryFfiNoIsolate;
 
   setUp(() async {
     await AppDatabase.instance.close();
     await AppDatabase.instance.initForTest(seed: true);
   });
 
-  tearDown(() async {
-    await AppDatabase.instance.close();
-  });
+  void setMobileViewport(WidgetTester tester) {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+  }
 
   Widget wrap(Widget child) {
     return ProviderScope(
@@ -43,8 +45,16 @@ void main() {
     );
   }
 
+  Future<void> flushAsyncDb(WidgetTester tester) async {
+    await tester.pump();
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 150)));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('SplashScreen and WelcomeScreen render brand and CTAs',
       (tester) async {
+    setMobileViewport(tester);
     await tester.pumpWidget(wrap(const SplashScreen(autoNavigate: false)));
     await tester.pump();
     expect(find.text('LIFEOS'), findsOneWidget);
@@ -60,72 +70,81 @@ void main() {
 
   testWidgets('PersonalHealthSurveyScreen steps validate and advance',
       (tester) async {
+    setMobileViewport(tester);
     await tester.pumpWidget(wrap(const PersonalHealthSurveyScreen()));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
 
     expect(find.text('Step 1 of 6'), findsOneWidget);
     await tester.tap(find.text('Continue'));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Step 2 of 6'), findsOneWidget);
     expect(find.text('Lose Weight'), findsOneWidget);
   });
 
-  testWidgets('Discovery screens (Observation, Analysis, Blueprint) render cleanly',
+  testWidgets(
+      'Discovery screens (Observation, Analysis, Blueprint) render cleanly',
       (tester) async {
+    setMobileViewport(tester);
     await tester.pumpWidget(wrap(const LifestyleObservationScreen()));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text("Let's Understand Your Lifestyle."), findsOneWidget);
 
     await tester.pumpWidget(wrap(const LifestyleAnalysisScreen()));
-    await tester.pump();
+    await flushAsyncDb(tester);
     expect(find.text('Understanding Your Lifestyle'), findsOneWidget);
 
     await tester.pumpWidget(wrap(const PersonalizedHealthReportScreen()));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Your Personal Health Blueprint'), findsOneWidget);
   });
 
   testWidgets('MainShellScreen switches tabs across 5 core sections',
       (tester) async {
+    setMobileViewport(tester);
     await tester.pumpWidget(
       wrap(const MainShellScreen(enablePedometer: false)),
     );
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
 
     expect(find.text('Your Health Today'), findsOneWidget);
 
     await tester.tap(find.text('Nutrition'));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Your Nutrition'), findsOneWidget);
 
     await tester.tap(find.text('Activity'));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Stay Active'), findsOneWidget);
 
     await tester.tap(find.text('AI Coach'));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Your Personal Health Coach'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Your Profile'), findsOneWidget);
   });
 
-  testWidgets('Water, Sleep, and Weekly Report screens update with real SQLite data',
+  testWidgets(
+      'Water, Sleep, and Weekly Report screens update with real SQLite data',
       (tester) async {
+    setMobileViewport(tester);
     await tester.pumpWidget(wrap(const WaterTrackerScreen()));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Stay Hydrated'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('+250 ml'));
     await tester.tap(find.text('+250 ml'));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('250 ml'), findsWidgets);
+    await tester.pump(const Duration(seconds: 2));
 
     await tester.pumpWidget(wrap(const SleepTrackerScreen()));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Your Sleep'), findsOneWidget);
 
     await tester.pumpWidget(wrap(const WeeklyHealthReportScreen()));
-    await tester.pumpAndSettle();
+    await flushAsyncDb(tester);
     expect(find.text('Your Weekly Progress'), findsOneWidget);
   });
 }

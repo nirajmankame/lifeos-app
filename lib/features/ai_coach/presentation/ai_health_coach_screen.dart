@@ -39,7 +39,17 @@ class _AiHealthCoachScreenState extends ConsumerState<AiHealthCoachScreen>
     _avatarPulseCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2400),
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reducedMotion(context)) {
+      _avatarPulseCtrl.stop();
+    } else if (!_avatarPulseCtrl.isAnimating) {
+      _avatarPulseCtrl.repeat(reverse: true);
+    }
   }
 
   @override
@@ -139,7 +149,7 @@ class _AiHealthCoachScreenState extends ConsumerState<AiHealthCoachScreen>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             'Your Personal Health Coach',
                             style: AppTypography.headlineMd,
                           ),
@@ -263,7 +273,7 @@ class _AiHealthCoachScreenState extends ConsumerState<AiHealthCoachScreen>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Suggested actions', style: AppTypography.labelMd),
+                const Text('Suggested actions', style: AppTypography.labelMd),
                 const SizedBox(height: AppSpacing.xs),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,

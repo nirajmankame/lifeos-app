@@ -79,12 +79,15 @@ class LifestyleObservationScreen extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  LifeosStatusPill(
-                    label: 'Day $obsDay of 2 · Observation',
-                    icon: Icons.auto_awesome,
-                    backgroundColor: AppColors.accentTint,
-                    foregroundColor: AppColors.accentOrange,
+                  Flexible(
+                    child: LifeosStatusPill(
+                      label: 'Day $obsDay of 2 · Observation',
+                      icon: Icons.auto_awesome,
+                      backgroundColor: AppColors.accentTint,
+                      foregroundColor: AppColors.accentOrange,
+                    ),
                   ),
+                  const SizedBox(width: AppSpacing.sm),
                   Text(
                     '$pct% Complete',
                     style: AppTypography.labelMd.tabular
@@ -93,7 +96,7 @@ class LifestyleObservationScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text("Let's Understand Your Lifestyle.",
+              const Text("Let's Understand Your Lifestyle.",
                   style: AppTypography.headlineLg),
               const SizedBox(height: AppSpacing.xs),
               Text(
@@ -110,11 +113,15 @@ class LifestyleObservationScreen extends ConsumerWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          "Today's Routine Logged",
-                          style: AppTypography.labelMd
-                              .copyWith(color: AppColors.textPrimary),
+                        Expanded(
+                          child: Text(
+                            "Today's Routine Logged",
+                            style: AppTypography.labelMd
+                                .copyWith(color: AppColors.textPrimary),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
+                        const SizedBox(width: AppSpacing.sm),
                         Text(
                           '$completedSections of 7 sections',
                           style: AppTypography.labelMd.tabular,
@@ -437,10 +444,13 @@ class _QuickObsButton extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: AppColors.primary),
               const SizedBox(width: AppSpacing.sm),
-              Text(
-                label,
-                style:
-                    AppTypography.labelMd.copyWith(color: AppColors.primary),
+              Flexible(
+                child: Text(
+                  label,
+                  style:
+                      AppTypography.labelMd.copyWith(color: AppColors.primary),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),

@@ -38,10 +38,20 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     _haloCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2600),
-    )..repeat(reverse: true);
+    );
 
     if (widget.autoNavigate) {
       _scheduleStartupNavigation();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reducedMotion(context)) {
+      _haloCtrl.stop();
+    } else if (!_haloCtrl.isAnimating) {
+      _haloCtrl.repeat(reverse: true);
     }
   }
 
@@ -352,11 +362,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                               ),
                             ),
                             const SizedBox(width: AppSpacing.sm),
-                            Text(
-                              'Preparing your wellness space',
-                              style: AppTypography.labelMd.copyWith(
-                                color:
-                                    AppColors.softMint.withValues(alpha: 0.8),
+                            Flexible(
+                              child: Text(
+                                'Preparing your wellness space',
+                                style: AppTypography.labelMd.copyWith(
+                                  color:
+                                      AppColors.softMint.withValues(alpha: 0.8),
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ],

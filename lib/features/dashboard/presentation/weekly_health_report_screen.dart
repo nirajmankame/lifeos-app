@@ -26,7 +26,7 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           backgroundColor: AppColors.surfaceCard,
-          title: Text('Log Current Weight', style: AppTypography.headlineMd),
+          title: const Text('Log Current Weight', style: AppTypography.headlineMd),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +114,7 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
                                       report.periodLabel,
                                       style: AppTypography.labelMd,
                                     ),
-                                    Text(
+                                    const Text(
                                       'Your Weekly Progress',
                                       style: AppTypography.headlineLg,
                                       overflow: TextOverflow.ellipsis,
@@ -157,13 +157,18 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
+                                const Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text('Weight Trend',
-                                        style: AppTypography.labelMd),
-                                    const Icon(Icons.edit,
+                                    Expanded(
+                                      child: Text(
+                                        'Weight Trend',
+                                        style: AppTypography.labelMd,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    Icon(Icons.edit,
                                         size: 14, color: AppColors.primary),
                                   ],
                                 ),
@@ -190,7 +195,7 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Habit Consistency',
+                                const Text('Habit Consistency',
                                     style: AppTypography.labelMd),
                                 const SizedBox(height: AppSpacing.xs),
                                 Text(
@@ -216,7 +221,7 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Calorie & Protein Intake',
+                          const Text('Calorie & Protein Intake',
                               style: AppTypography.titleMd),
                           const SizedBox(height: AppSpacing.md),
                           const Divider(
@@ -228,7 +233,7 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('Avg Calories',
+                                    const Text('Avg Calories',
                                         style: AppTypography.labelMd),
                                     Text(
                                       report.avgCalories > 0
@@ -243,7 +248,7 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('Avg Protein',
+                                    const Text('Avg Protein',
                                         style: AppTypography.labelMd),
                                     Text(
                                       report.avgProteinG > 0
@@ -268,7 +273,7 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Daily Averages', style: AppTypography.titleMd),
+                          const Text('Daily Averages', style: AppTypography.titleMd),
                           const SizedBox(height: AppSpacing.md),
                           const Divider(
                               height: 1, color: AppColors.outlineSubtle),
@@ -349,7 +354,14 @@ class WeeklyHealthReportScreen extends ConsumerWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: AppTypography.bodyMd),
+        Expanded(
+          child: Text(
+            label,
+            style: AppTypography.bodyMd,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const SizedBox(width: AppSpacing.sm),
         Text(value, style: AppTypography.labelMd.tabular.copyWith(color: color)),
       ],
     );

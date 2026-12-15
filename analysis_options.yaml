@@ -1,5 +1,13 @@
 include: package:flutter_lints/flutter.yaml
 
+analyzer:
+  exclude:
+    - build/**
+    - .dart_tool/**
+    - android/**
+  errors:
+    deprecated_member_use: ignore
+
 linter:
   rules:
     prefer_const_constructors: true

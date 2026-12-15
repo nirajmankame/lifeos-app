@@ -37,18 +37,21 @@ class PersonalizedHealthReportScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Header
-              Row(
+              const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const LifeosStatusPill(
-                    label: 'Blueprint Ready',
-                    icon: Icons.verified_outlined,
+                  Flexible(
+                    child: LifeosStatusPill(
+                      label: 'Blueprint Ready',
+                      icon: Icons.verified_outlined,
+                    ),
                   ),
+                  SizedBox(width: AppSpacing.sm),
                   Text('Personalized Plan', style: AppTypography.labelMd),
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              Text('Your Personal Health Blueprint',
+              const Text('Your Personal Health Blueprint',
                   style: AppTypography.headlineLg),
               const SizedBox(height: AppSpacing.xs),
               Text(
@@ -156,8 +159,13 @@ class PersonalizedHealthReportScreen extends ConsumerWidget {
                               size: 18, color: AppColors.accentOrange),
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        Text('Improvement Opportunities',
-                            style: AppTypography.titleMd),
+                        const Expanded(
+                          child: Text(
+                            'Improvement Opportunities',
+                            style: AppTypography.titleMd,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.md),
@@ -179,7 +187,7 @@ class PersonalizedHealthReportScreen extends ConsumerWidget {
                       labelColor: AppColors.accentOrange,
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    _InsightBox(
+                    const _InsightBox(
                       label: 'Suggested Daily Changes',
                       text:
                           'Add a protein-rich afternoon snack around 5:00 PM and a 15–20 minute post-work walk.',
@@ -196,7 +204,7 @@ class PersonalizedHealthReportScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Your Selected Health Goals',
+                    const Text('Your Selected Health Goals',
                         style: AppTypography.titleMd),
                     const SizedBox(height: AppSpacing.md),
                     Wrap(
@@ -284,7 +292,13 @@ class _ReportSectionCard extends StatelessWidget {
                 child: Icon(icon, size: 18, color: AppColors.primary),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(title, style: AppTypography.titleMd),
+              Expanded(
+                child: Text(
+                  title,
+                  style: AppTypography.titleMd,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: AppSpacing.md),

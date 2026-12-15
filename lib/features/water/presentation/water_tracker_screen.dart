@@ -36,7 +36,17 @@ class _WaterTrackerScreenState extends ConsumerState<WaterTrackerScreen>
     _bubbleCtrl = AnimationController(
       vsync: this,
       duration: AppMotion.bubbleLoop,
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reducedMotion(context)) {
+      _bubbleCtrl.stop();
+    } else if (!_bubbleCtrl.isAnimating) {
+      _bubbleCtrl.repeat();
+    }
   }
 
   @override
@@ -89,7 +99,7 @@ class _WaterTrackerScreenState extends ConsumerState<WaterTrackerScreen>
                           icon: const Icon(Icons.arrow_back,
                               color: AppColors.textPrimary),
                         ),
-                        Expanded(
+                        const Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -228,7 +238,7 @@ class _WaterTrackerScreenState extends ConsumerState<WaterTrackerScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Quick Add', style: AppTypography.titleMd),
+                  const Text('Quick Add', style: AppTypography.titleMd),
                   TextButton(
                     onPressed: () =>
                         QuickLogSheets.showAddWaterSheet(context, ref),
@@ -280,8 +290,14 @@ class _WaterTrackerScreenState extends ConsumerState<WaterTrackerScreen>
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Today's Water History",
-                            style: AppTypography.titleMd),
+                        const Expanded(
+                          child: Text(
+                            "Today's Water History",
+                            style: AppTypography.titleMd,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
                         Text(
                           '${logs.length} entries',
                           style: AppTypography.labelMd.tabular,

@@ -11,23 +11,34 @@ class AppDatabase {
   static const String _dbName = 'lifeos.db';
 
   Database? _db;
+  Future<Database>? _opening;
 
-  Future<Database> get database async {
-    if (_db != null && _db!.isOpen) return _db!;
-    final dbDir = await getDatabasesPath();
-    final path = p.join(dbDir, _dbName);
-    _db = await openDatabase(
-      path,
-      version: _dbVersion,
-      onCreate: _onCreate,
-      onUpgrade: _onUpgrade,
-    );
-    await SeedLoader.ensureSeeded(_db!);
-    return _db!;
+  Future<Database> get database {
+    if (_db != null && _db!.isOpen) return Future.value(_db!);
+    _opening ??= _openDefault();
+    return _opening!;
+  }
+
+  Future<Database> _openDefault() async {
+    try {
+      final dbDir = await getDatabasesPath();
+      final path = p.join(dbDir, _dbName);
+      _db = await openDatabase(
+        path,
+        version: _dbVersion,
+        onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
+      );
+      await SeedLoader.ensureSeeded(_db!);
+      return _db!;
+    } finally {
+      _opening = null;
+    }
   }
 
   /// Opens an isolated in-memory SQLite database for automated tests.
   Future<Database> initForTest({bool seed = true}) async {
+    _opening = null;
     _db = await openDatabase(
       inMemoryDatabasePath,
       version: _dbVersion,
@@ -40,6 +51,7 @@ class AppDatabase {
   }
 
   Future<void> close() async {
+    _opening = null;
     if (_db != null && _db!.isOpen) {
       await _db!.close();
     }

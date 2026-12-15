@@ -39,7 +39,7 @@ class ProfileSettingsScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Your Profile', style: AppTypography.headlineLg),
+            const Text('Your Profile', style: AppTypography.headlineLg),
             const SizedBox(height: AppSpacing.xl),
 
             // Profile Summary Card
@@ -114,7 +114,7 @@ class ProfileSettingsScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.lg),
                   const Divider(height: 1, color: AppColors.outlineSubtle),
                   const SizedBox(height: AppSpacing.md),
-                  Text('Health Goals', style: AppTypography.labelMd),
+                  const Text('Health Goals', style: AppTypography.labelMd),
                   const SizedBox(height: AppSpacing.xs),
                   Wrap(
                     spacing: AppSpacing.xs,
@@ -124,7 +124,7 @@ class ProfileSettingsScreen extends ConsumerWidget {
                         .toList(),
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  Text('Dietary Preferences', style: AppTypography.labelMd),
+                  const Text('Dietary Preferences', style: AppTypography.labelMd),
                   const SizedBox(height: AppSpacing.xs),
                   Wrap(
                     spacing: AppSpacing.xs,
@@ -219,9 +219,9 @@ class ProfileSettingsScreen extends ConsumerWidget {
                       context: context,
                       builder: (ctx) => AlertDialog(
                         backgroundColor: AppColors.surfaceCard,
-                        title: Text('Theme Appearance',
+                        title: const Text('Theme Appearance',
                             style: AppTypography.headlineMd),
-                        content: Text(
+                        content: const Text(
                           'LIFEOS uses the Modern Organic Dark Minimalism palette (#0D1512 canvas & #B9E4D0 Soft Mint) designed for calm, low-glare readability at any hour.',
                           style: AppTypography.bodyMd,
                         ),
@@ -242,9 +242,9 @@ class ProfileSettingsScreen extends ConsumerWidget {
                       context: context,
                       builder: (ctx) => AlertDialog(
                         backgroundColor: AppColors.surfaceCard,
-                        title: Text('Data Privacy',
+                        title: const Text('Data Privacy',
                             style: AppTypography.headlineMd),
-                        content: Text(
+                        content: const Text(
                           'All LIFEOS health, nutrition, sleep, hydration, and coaching data is stored exclusively in a local SQLite database on your Android device. Zero third-party tracking or paid cloud APIs are used.',
                           style: AppTypography.bodyMd,
                         ),
@@ -294,9 +294,9 @@ class ProfileSettingsScreen extends ConsumerWidget {
                       context: context,
                       builder: (ctx) => AlertDialog(
                         backgroundColor: AppColors.surfaceCard,
-                        title: Text('LIFEOS v1.0',
+                        title: const Text('LIFEOS v1.0',
                             style: AppTypography.headlineMd),
-                        content: Text(
+                        content: const Text(
                           'LIFEOS – Personal Health Coach\nLive Better. Feel Healthier.\n\nCreated by Niraj Mankame',
                           style: AppTypography.bodyMd,
                         ),
@@ -338,7 +338,7 @@ class ProfileSettingsScreen extends ConsumerWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           backgroundColor: AppColors.surfaceCard,
-          title: Text('Edit Personal Information',
+          title: const Text('Edit Personal Information',
               style: AppTypography.headlineMd),
           content: SingleChildScrollView(
             child: Column(
@@ -438,7 +438,7 @@ class ProfileSettingsScreen extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Update Health Goals', style: AppTypography.headlineMd),
+                const Text('Update Health Goals', style: AppTypography.headlineMd),
                 const SizedBox(height: AppSpacing.md),
                 Wrap(
                   spacing: AppSpacing.sm,
@@ -491,11 +491,11 @@ class ProfileSettingsScreen extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Notification Settings', style: AppTypography.headlineMd),
+              const Text('Notification Settings', style: AppTypography.headlineMd),
               const SizedBox(height: AppSpacing.sm),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                activeColor: AppColors.primary,
+                activeThumbColor: AppColors.primary,
                 title: const Text('Daily Wellness Reminders'),
                 subtitle: const Text(
                     'Hydration, meals, evening walk, and bedtime nudges.'),
@@ -531,8 +531,8 @@ class ProfileSettingsScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surfaceCard,
-        title: Text('Reset My Data?', style: AppTypography.headlineMd),
-        content: Text(
+        title: const Text('Reset My Data?', style: AppTypography.headlineMd),
+        content: const Text(
           'This will permanently erase all locally stored logs, goals, and profile settings on this device.',
           style: AppTypography.bodyMd,
         ),

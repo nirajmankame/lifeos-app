@@ -41,14 +41,27 @@ class _LifestyleAnalysisScreenState
     _pulseCtrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2200),
-    )..repeat(reverse: true);
+    );
+  }
 
-    _copyTimer = Timer.periodic(const Duration(milliseconds: 2400), (_) {
-      if (!mounted) return;
-      setState(() {
-        _msgIndex = (_msgIndex + 1) % _statusMessages.length;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reducedMotion(context)) {
+      _pulseCtrl.stop();
+      _copyTimer?.cancel();
+      _copyTimer = null;
+    } else {
+      if (!_pulseCtrl.isAnimating) {
+        _pulseCtrl.repeat(reverse: true);
+      }
+      _copyTimer ??= Timer.periodic(const Duration(milliseconds: 2400), (_) {
+        if (!mounted) return;
+        setState(() {
+          _msgIndex = (_msgIndex + 1) % _statusMessages.length;
+        });
       });
-    });
+    }
   }
 
   @override
@@ -94,45 +107,51 @@ class _LifestyleAnalysisScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  AnimatedBuilder(
-                    animation: _pulseCtrl,
-                    builder: (_, child) {
-                      final glowAlpha =
-                          reduced ? 0.16 : 0.14 + 0.14 * _pulseCtrl.value;
-                      return Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.md,
-                          vertical: AppSpacing.xs,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.primaryTint,
-                          borderRadius: AppRadii.fullAll,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.softMint
-                                  .withValues(alpha: glowAlpha),
-                              blurRadius: 12,
-                              spreadRadius: 1,
+                  Flexible(
+                    child: AnimatedBuilder(
+                      animation: _pulseCtrl,
+                      builder: (_, child) {
+                        final glowAlpha =
+                            reduced ? 0.16 : 0.14 + 0.14 * _pulseCtrl.value;
+                        return Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.md,
+                            vertical: AppSpacing.xs,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primaryTint,
+                            borderRadius: AppRadii.fullAll,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.softMint
+                                    .withValues(alpha: glowAlpha),
+                                blurRadius: 12,
+                                spreadRadius: 1,
+                              ),
+                            ],
+                          ),
+                          child: child,
+                        );
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.psychology_outlined,
+                              size: 16, color: AppColors.primary),
+                          const SizedBox(width: AppSpacing.xs),
+                          Flexible(
+                            child: Text(
+                              'LIFEOS Intelligence',
+                              style: AppTypography.labelMd
+                                  .copyWith(color: AppColors.primary),
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ],
-                        ),
-                        child: child,
-                      );
-                    },
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.psychology_outlined,
-                            size: 16, color: AppColors.primary),
-                        const SizedBox(width: AppSpacing.xs),
-                        Text(
-                          'LIFEOS Intelligence',
-                          style: AppTypography.labelMd
-                              .copyWith(color: AppColors.primary),
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
+                  const SizedBox(width: AppSpacing.sm),
                   Text(
                     '$readyPct% Ready',
                     style: AppTypography.labelMd.tabular
@@ -141,7 +160,7 @@ class _LifestyleAnalysisScreenState
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              Text('Understanding Your Lifestyle',
+              const Text('Understanding Your Lifestyle',
                   style: AppTypography.headlineLg),
               const SizedBox(height: AppSpacing.xs),
               AnimatedSwitcher(
@@ -183,7 +202,7 @@ class _LifestyleAnalysisScreenState
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Expanded(
+                              const Expanded(
                                 child: Text(
                                   'Building your personalized health profile.',
                                   style: AppTypography.labelLg,

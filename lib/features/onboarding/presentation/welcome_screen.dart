@@ -56,198 +56,216 @@ class WelcomeScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-        child: Padding(
-          padding: AppSpacing.pagePadding,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Top Brand Header
-              Padding(
-                padding: const EdgeInsets.only(top: AppSpacing.sm),
-                child: Row(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              padding: AppSpacing.pagePadding,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - (AppSpacing.xxl * 2),
+                ),
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Hero(
-                          tag: 'lifeos-logo',
-                          child: Container(
-                            width: 36,
-                            height: 36,
+                    // Top Brand Header
+                    Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.sm),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Hero(
+                                  tag: 'lifeos-logo',
+                                  child: Container(
+                                    width: 36,
+                                    height: 36,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryGreen,
+                                      borderRadius: AppRadii.mdAll,
+                                      border: Border.all(
+                                        color: AppColors.softMint
+                                            .withValues(alpha: 0.2),
+                                      ),
+                                    ),
+                                    child: const Center(
+                                      child: LifeosBrandMark(size: 20),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                const Text('LIFEOS',
+                                    style: AppTypography.titleLg),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.md,
+                              vertical: AppSpacing.xs,
+                            ),
                             decoration: BoxDecoration(
-                              color: AppColors.primaryGreen,
-                              borderRadius: AppRadii.mdAll,
-                              border: Border.all(
-                                color:
-                                    AppColors.softMint.withValues(alpha: 0.2),
-                              ),
+                              color: AppColors.surfaceCard,
+                              borderRadius: AppRadii.fullAll,
+                              border:
+                                  Border.all(color: AppColors.outlineSubtle),
                             ),
-                            child: const Center(
-                              child: LifeosBrandMark(size: 20),
+                            child: const Text(
+                              'Personal Coach',
+                              style: AppTypography.labelMd,
                             ),
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Text('LIFEOS', style: AppTypography.titleLg),
-                      ],
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                        vertical: AppSpacing.xs,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceCard,
-                        borderRadius: AppRadii.fullAll,
-                        border: Border.all(color: AppColors.outlineSubtle),
-                      ),
-                      child: Text(
-                        'Personal Coach',
-                        style: AppTypography.labelMd,
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
+                    const SizedBox(height: AppSpacing.xl),
 
-              // Illustration & Value Proposition
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: dur,
-                curve: AppMotion.surfaceEnterCurve,
-                builder: (context, t, child) {
-                  return Opacity(
-                    opacity: t,
-                    child: Transform.translate(
-                      offset: Offset(0, 10 * (1 - t)),
-                      child: child,
-                    ),
-                  );
-                },
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      height: 240,
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceCard,
-                        borderRadius: AppRadii.xlAll,
-                        border: Border.all(color: AppColors.outlineSubtle),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Image.asset(
-                        'assets/images/welcome_hero.png',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.xxl),
-                    Text(
-                      'Your Health Journey Starts Here.',
-                      style: AppTypography.displayLgMobile,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      'Your lifestyle is unique. Your health plan should be too.',
-                      style: AppTypography.bodyLg
-                          .copyWith(color: AppColors.onSurfaceMuted),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Actions & Privacy Reassurance
-              Column(
-                children: [
-                  LifeosPrimaryButton(
-                    label: 'Get Started',
-                    trailingIcon: Icons.arrow_forward,
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        LifeosPageRoute(
-                          builder: (_) => const PersonalHealthSurveyScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  LifeosSecondaryButton(
-                    label: 'Already have an account',
-                    onPressed: () {
-                      showModalBottomSheet<void>(
-                        context: context,
-                        backgroundColor: AppColors.surfaceCard,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(AppRadii.xl),
+                    // Illustration & Value Proposition
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: 1),
+                      duration: dur,
+                      curve: AppMotion.surfaceEnterCurve,
+                      builder: (context, t, child) {
+                        return Opacity(
+                          opacity: t,
+                          child: Transform.translate(
+                            offset: Offset(0, 10 * (1 - t)),
+                            child: child,
                           ),
-                        ),
-                        builder: (ctx) => Padding(
-                          padding: const EdgeInsets.all(AppSpacing.xl),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Restore Local Backup',
-                                style: AppTypography.headlineMd,
+                        );
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: double.infinity,
+                            height: 220,
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceCard,
+                              borderRadius: AppRadii.xlAll,
+                              border:
+                                  Border.all(color: AppColors.outlineSubtle),
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: Image.asset(
+                              'assets/images/welcome_hero.png',
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xxl),
+                          const Text(
+                            'Your Health Journey Starts Here.',
+                            style: AppTypography.displayLgMobile,
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          Text(
+                            'Your lifestyle is unique. Your health plan should be too.',
+                            style: AppTypography.bodyLg
+                                .copyWith(color: AppColors.onSurfaceMuted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xl),
+
+                    // Actions & Privacy Reassurance
+                    Column(
+                      children: [
+                        LifeosPrimaryButton(
+                          label: 'Get Started',
+                          trailingIcon: Icons.arrow_forward,
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              LifeosPageRoute(
+                                builder: (_) =>
+                                    const PersonalHealthSurveyScreen(),
                               ),
-                              const SizedBox(height: AppSpacing.sm),
-                              Text(
-                                'LIFEOS stores all data locally on your device. Import a previously exported LIFEOS JSON backup, or continue to your local dashboard.',
-                                style: AppTypography.bodyMd.copyWith(
-                                  color: AppColors.onSurfaceMuted,
+                            );
+                          },
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        LifeosSecondaryButton(
+                          label: 'Already have an account',
+                          onPressed: () {
+                            showModalBottomSheet<void>(
+                              context: context,
+                              backgroundColor: AppColors.surfaceCard,
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(AppRadii.xl),
                                 ),
                               ),
-                              const SizedBox(height: AppSpacing.lg),
-                              LifeosPrimaryButton(
-                                label: 'Import LIFEOS Backup (.json)',
-                                onPressed: () {
-                                  Navigator.pop(ctx);
-                                  _handleRestoreBackup(context, ref);
-                                },
-                              ),
-                              const SizedBox(height: AppSpacing.sm),
-                              LifeosSecondaryButton(
-                                label: 'Continue to Local Profile',
-                                onPressed: () {
-                                  Navigator.pop(ctx);
-                                  Navigator.of(context).pushReplacement(
-                                    LifeosPageRoute(
-                                      builder: (_) => const MainShellScreen(),
+                              builder: (ctx) => Padding(
+                                padding: const EdgeInsets.all(AppSpacing.xl),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Text(
+                                      'Restore Local Backup',
+                                      style: AppTypography.headlineMd,
                                     ),
-                                  );
-                                },
+                                    const SizedBox(height: AppSpacing.sm),
+                                    Text(
+                                      'LIFEOS stores all data locally on your device. Import a previously exported LIFEOS JSON backup, or continue to your local dashboard.',
+                                      style: AppTypography.bodyMd.copyWith(
+                                        color: AppColors.onSurfaceMuted,
+                                      ),
+                                    ),
+                                    const SizedBox(height: AppSpacing.lg),
+                                    LifeosPrimaryButton(
+                                      label: 'Import LIFEOS Backup (.json)',
+                                      onPressed: () {
+                                        Navigator.pop(ctx);
+                                        _handleRestoreBackup(context, ref);
+                                      },
+                                    ),
+                                    const SizedBox(height: AppSpacing.sm),
+                                    LifeosSecondaryButton(
+                                      label: 'Continue to Local Profile',
+                                      onPressed: () {
+                                        Navigator.pop(ctx);
+                                        Navigator.of(context).pushReplacement(
+                                          LifeosPageRoute(
+                                            builder: (_) =>
+                                                const MainShellScreen(),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
                               ),
-                            ],
-                          ),
+                            );
+                          },
                         ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.verified_user_outlined,
-                        size: 16,
-                        color: AppColors.primary,
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      Flexible(
-                        child: Text(
-                          'Your personal data stays private and encrypted on your device.',
-                          style: AppTypography.labelMd,
-                          textAlign: TextAlign.center,
+                        const SizedBox(height: AppSpacing.md),
+                        const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.verified_user_outlined,
+                              size: 16,
+                              color: AppColors.primary,
+                            ),
+                            SizedBox(width: AppSpacing.xs),
+                            Flexible(
+                              child: Text(
+                                'Your personal data stays private and encrypted on your device.',
+                                style: AppTypography.labelMd,
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );

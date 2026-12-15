@@ -65,7 +65,7 @@ class ActivityTrackerScreen extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
+                const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -130,11 +130,11 @@ class ActivityTrackerScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
+                      const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('Steps', style: AppTypography.labelMd),
-                          const Icon(Icons.directions_walk,
+                          Icon(Icons.directions_walk,
                               size: 18, color: AppColors.primary),
                         ],
                       ),
@@ -156,11 +156,11 @@ class ActivityTrackerScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
+                      const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('Distance', style: AppTypography.labelMd),
-                          const Icon(Icons.route,
+                          Icon(Icons.route,
                               size: 18, color: AppColors.primary),
                         ],
                       ),
@@ -168,7 +168,7 @@ class ActivityTrackerScreen extends ConsumerWidget {
                         '${distanceKm.toStringAsFixed(1)} km',
                         style: AppTypography.headlineMd.tabular,
                       ),
-                      Text('Walking today', style: AppTypography.labelMd),
+                      const Text('Walking today', style: AppTypography.labelMd),
                     ],
                   ),
                 ),
@@ -177,11 +177,17 @@ class ActivityTrackerScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
+                      const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Active Minutes', style: AppTypography.labelMd),
-                          const Icon(Icons.bolt,
+                          Expanded(
+                            child: Text(
+                              'Active Minutes',
+                              style: AppTypography.labelMd,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          Icon(Icons.bolt,
                               size: 18, color: AppColors.accentOrange),
                         ],
                       ),
@@ -204,11 +210,11 @@ class ActivityTrackerScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
+                      const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('Exercise', style: AppTypography.labelMd),
-                          const Icon(Icons.fitness_center,
+                          Icon(Icons.fitness_center,
                               size: 18, color: AppColors.primary),
                         ],
                       ),
@@ -236,11 +242,16 @@ class ActivityTrackerScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Daily Activity Chart',
-                          style: AppTypography.titleMd),
+                      Expanded(
+                        child: Text(
+                          'Daily Activity Chart',
+                          style: AppTypography.titleMd,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                       Text('6 AM – 9 PM', style: AppTypography.labelMd),
                     ],
                   ),
@@ -277,21 +288,24 @@ class ActivityTrackerScreen extends ConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Weekly Summary',
-                        style: AppTypography.labelMd
-                            .copyWith(color: AppColors.primary),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '$weeklyActiveMins active mins · ${fmt.format(steps)} steps today',
-                        style: AppTypography.bodyMd.tabular,
-                      ),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Weekly Summary',
+                          style: AppTypography.labelMd
+                              .copyWith(color: AppColors.primary),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '$weeklyActiveMins active mins · ${fmt.format(steps)} steps today',
+                          style: AppTypography.bodyMd.tabular,
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: AppSpacing.sm),
                   const Icon(Icons.trending_up,
                       size: 24, color: AppColors.primary),
                 ],
@@ -304,7 +318,7 @@ class ActivityTrackerScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Exercise History', style: AppTypography.titleMd),
+                  const Text('Exercise History', style: AppTypography.titleMd),
                   const SizedBox(height: AppSpacing.md),
                   const Divider(height: 1, color: AppColors.outlineSubtle),
                   const SizedBox(height: AppSpacing.md),

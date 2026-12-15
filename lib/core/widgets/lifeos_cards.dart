@@ -87,12 +87,16 @@ class LifeosTintedInsightCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      title,
-                      style: AppTypography.labelMd
-                          .copyWith(color: AppColors.primary),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: AppTypography.labelMd
+                            .copyWith(color: AppColors.primary),
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                    if (badgeText != null)
+                    if (badgeText != null) ...[
+                      const SizedBox(width: AppSpacing.xs),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: AppSpacing.sm,
@@ -110,6 +114,7 @@ class LifeosTintedInsightCard extends StatelessWidget {
                           ),
                         ),
                       ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
@@ -234,10 +239,13 @@ class LifeosMetricCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                label,
-                style: AppTypography.labelMd
-                    .copyWith(color: AppColors.onSurfaceMuted),
+              Expanded(
+                child: Text(
+                  label,
+                  style: AppTypography.labelMd
+                      .copyWith(color: AppColors.onSurfaceMuted),
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               Icon(icon, size: 18, color: accent),
             ],

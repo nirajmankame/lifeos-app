@@ -455,7 +455,7 @@ class _PersonalHealthSurveyScreenState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Your Name', style: AppTypography.labelMd),
+              const Text('Your Name', style: AppTypography.labelMd),
               const SizedBox(height: AppSpacing.xs),
               TextField(
                 controller: _nameCtrl,
@@ -478,7 +478,7 @@ class _PersonalHealthSurveyScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Age', style: AppTypography.labelLg),
+                  const Text('Age', style: AppTypography.labelLg),
                   Text(
                     '$_age yrs',
                     style: AppTypography.titleMd.tabular
@@ -503,7 +503,7 @@ class _PersonalHealthSurveyScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Height (cm)', style: AppTypography.labelMd),
+                    const Text('Height (cm)', style: AppTypography.labelMd),
                     TextField(
                       controller: _heightCtrl,
                       keyboardType: TextInputType.number,
@@ -527,7 +527,7 @@ class _PersonalHealthSurveyScreenState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Current Weight (kg)', style: AppTypography.labelMd),
+                    const Text('Current Weight (kg)', style: AppTypography.labelMd),
                     TextField(
                       controller: _weightCtrl,
                       keyboardType: TextInputType.number,
@@ -567,14 +567,20 @@ class _PersonalHealthSurveyScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Target Weight (kg)', style: AppTypography.labelLg),
-                      Text('Your comfortable goal',
-                          style: AppTypography.labelMd),
-                    ],
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Target Weight (kg)', style: AppTypography.labelLg),
+                        Text(
+                          'Your comfortable goal',
+                          style: AppTypography.labelMd,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
                   ),
+                  const SizedBox(width: AppSpacing.sm),
                   SizedBox(
                     width: 80,
                     child: TextField(
@@ -606,7 +612,7 @@ class _PersonalHealthSurveyScreenState
         ),
         ),
         const SizedBox(height: AppSpacing.md),
-        Text('Gender (optional)', style: AppTypography.labelMd),
+        const Text('Gender (optional)', style: AppTypography.labelMd),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           spacing: AppSpacing.sm,
@@ -745,7 +751,7 @@ class _PersonalHealthSurveyScreenState
                 AppTypography.labelMd.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: AppSpacing.xs),
         DropdownButtonFormField<String>(
-          value: _activityLevel,
+          initialValue: _activityLevel,
           isExpanded: true,
           dropdownColor: AppColors.surfaceCard,
           items: const [
@@ -798,7 +804,7 @@ class _PersonalHealthSurveyScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Daily Water Intake', style: AppTypography.labelLg),
+                  const Text('Daily Water Intake', style: AppTypography.labelLg),
                   Text(
                     '${_waterLitres.toStringAsFixed(1)} L',
                     style: AppTypography.titleMd.tabular
@@ -823,7 +829,7 @@ class _PersonalHealthSurveyScreenState
                 AppTypography.labelMd.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: AppSpacing.xs),
         DropdownButtonFormField<String>(
-          value: _teaCoffee,
+          initialValue: _teaCoffee,
           isExpanded: true,
           dropdownColor: AppColors.surfaceCard,
           items: const [
@@ -843,7 +849,7 @@ class _PersonalHealthSurveyScreenState
                 AppTypography.labelMd.copyWith(color: AppColors.textPrimary)),
         const SizedBox(height: AppSpacing.xs),
         DropdownButtonFormField<String>(
-          value: _outsideFood,
+          initialValue: _outsideFood,
           isExpanded: true,
           dropdownColor: AppColors.surfaceCard,
           items: const [
@@ -886,12 +892,12 @@ class _PersonalHealthSurveyScreenState
             borderRadius: AppRadii.lgAll,
             border: Border.all(color: AppColors.outlineSubtle),
           ),
-          child: Row(
+          child: const Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.lock_outline,
+              Icon(Icons.lock_outline,
                   size: 20, color: AppColors.primary),
-              const SizedBox(width: AppSpacing.md),
+              SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(
                   'Your responses are used solely to personalize your lifestyle recommendations and can be edited anytime.',

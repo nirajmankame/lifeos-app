@@ -68,10 +68,13 @@ class _LifeosPrimaryButtonState extends State<LifeosPrimaryButton> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         mainAxisSize: MainAxisSize.max,
                         children: [
-                          Text(
-                            widget.label,
-                            style: AppTypography.labelLg
-                                .copyWith(color: AppColors.onPrimary),
+                          Flexible(
+                            child: Text(
+                              widget.label,
+                              style: AppTypography.labelLg
+                                  .copyWith(color: AppColors.onPrimary),
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                           if (widget.trailingIcon != null) ...[
                             const SizedBox(width: AppSpacing.sm),

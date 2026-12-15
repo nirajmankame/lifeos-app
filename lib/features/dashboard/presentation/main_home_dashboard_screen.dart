@@ -137,7 +137,7 @@ class _MainHomeDashboardScreenState
               const SizedBox(height: AppSpacing.xl),
 
               // Quick Actions
-              Text('Quick Actions', style: AppTypography.titleMd),
+              const Text('Quick Actions', style: AppTypography.titleMd),
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
@@ -188,7 +188,13 @@ class _MainHomeDashboardScreenState
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Your Health Today', style: AppTypography.titleLg),
+                  const Expanded(
+                    child: Text(
+                      'Your Health Today',
+                      style: AppTypography.titleLg,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                   TextButton(
                     style: TextButton.styleFrom(
                       backgroundColor: AppColors.surfaceCard,
@@ -245,7 +251,7 @@ class _MainHomeDashboardScreenState
                                   ),
                                 ),
                                 const SizedBox(height: AppSpacing.md),
-                                Text(
+                                const Text(
                                   'No habits logged yet today',
                                   style: AppTypography.titleMd,
                                   textAlign: TextAlign.center,
@@ -295,7 +301,7 @@ class _MainHomeDashboardScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Today's Priority", style: AppTypography.titleMd),
+                      const Text("Today's Priority", style: AppTypography.titleMd),
                       const SizedBox(height: AppSpacing.md),
                       for (final item in priorities) ...[
                         InkWell(
@@ -365,7 +371,13 @@ class _MainHomeDashboardScreenState
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Your Daily Plan', style: AppTypography.titleMd),
+                        const Expanded(
+                          child: Text(
+                            'Your Daily Plan',
+                            style: AppTypography.titleMd,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                         Text(
                           '$doneCount of ${plan.length} done',
                           style: AppTypography.labelMd.tabular
@@ -423,8 +435,13 @@ class _MainHomeDashboardScreenState
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('Weekly Activity',
-                                style: AppTypography.titleMd),
+                            const Expanded(
+                              child: Text(
+                                'Weekly Activity',
+                                style: AppTypography.titleMd,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
                             Row(
                               children: [
                                 Text(
@@ -593,7 +610,7 @@ class _MainHomeDashboardScreenState
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Daily Wellness Nudges', style: AppTypography.headlineMd),
+            const Text('Daily Wellness Nudges', style: AppTypography.headlineMd),
             const SizedBox(height: AppSpacing.md),
             if (waterRem > 0)
               ListTile(
