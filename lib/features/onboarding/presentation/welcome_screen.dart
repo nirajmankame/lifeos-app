@@ -20,12 +20,12 @@ class WelcomeScreen extends ConsumerWidget {
   Future<void> _handleRestoreBackup(
       BuildContext context, WidgetRef ref) async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['json'],
       );
-      if (result == null || result.files.single.path == null) return;
-      final content = await File(result.files.single.path!).readAsString();
+      if (files.isEmpty || files.first.path == null) return;
+      final content = await File(files.first.path!).readAsString();
       final ok = await ExportService.importBackupJson(content);
       if (!context.mounted) return;
       if (ok) {

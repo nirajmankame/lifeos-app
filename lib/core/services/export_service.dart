@@ -43,9 +43,11 @@ abstract final class ExportService {
   static Future<String> exportAndShare() async {
     final path = await exportToLocalFile();
     try {
-      await Share.shareXFiles(
-        [XFile(path)],
-        subject: 'LIFEOS Personal Health Data Export',
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(path)],
+          subject: 'LIFEOS Personal Health Data Export',
+        ),
       );
     } catch (_) {
       // File is still saved locally even if share sheet is unavailable.
