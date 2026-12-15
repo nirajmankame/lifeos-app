@@ -25,19 +25,13 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Ensure Android Gradle wrapper while preserving custom config
+      - name: Generate Android Gradle wrapper cleanly
         run: |
-          mkdir -p /tmp/lifeos_android_backup
-          cp -r android/app/src /tmp/lifeos_android_backup/src
-          cp android/app/build.gradle.kts /tmp/lifeos_android_backup/app_build.gradle.kts
-          cp android/app/proguard-rules.pro /tmp/lifeos_android_backup/proguard-rules.pro
-          cp android/gradle.properties /tmp/lifeos_android_backup/gradle.properties
-          flutter create . --platforms=android --org com.lifeos --project-name lifeos_app
-          rm -rf android/app/src
-          cp -r /tmp/lifeos_android_backup/src android/app/src
-          cp /tmp/lifeos_android_backup/app_build.gradle.kts android/app/build.gradle.kts
-          cp /tmp/lifeos_android_backup/proguard-rules.pro android/app/proguard-rules.pro
-          cp /tmp/lifeos_android_backup/gradle.properties android/gradle.properties
+          flutter create /tmp/wrapper_gen --platforms=android --org com.lifeos --project-name lifeos_app
+          cp -r /tmp/wrapper_gen/android/gradle android/gradle
+          cp /tmp/wrapper_gen/android/gradlew android/gradlew
+          cp /tmp/wrapper_gen/android/gradlew.bat android/gradlew.bat
+          chmod +x android/gradlew
 
       - name: Install dependencies
         run: flutter pub get
